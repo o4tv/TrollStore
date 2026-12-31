@@ -1,5 +1,7 @@
 # TrollStore
 
+For this fork, see [TrollStore Lite build notes](#lite-build). The changes here have been tested at build time only.
+
 TrollStore is a permasigned jailed app that can permanently install any IPA you open in it.
 
 It works because of an AMFI/CoreTrust bug where iOS does not correctly verify code signatures of binaries in which there are multiple signers.
@@ -124,3 +126,28 @@ Google Threat Analysis Group - Found the CoreTrust bug as part of an in-the-wild
 [Fugu15 Presentation](https://youtu.be/rPTifU1lG7Q)
 
 [Write-Up on the first CoreTrust bug with more information](https://worthdoingbadly.com/coretrust/).
+
+## Lite build
+
+This branch builds on `acg7878/TrollStore`'s `iOS27-registration-fix`.
+It covers build compatibility. IPA installation and launch on iOS 27 have
+not been verified with this branch.
+
+Use Theos with the iPhoneOS 16.5 SDK, `pkg-config`, libcrypto and libarchive
+headers. Initialize the pinned submodule before building:
+
+```sh
+git submodule update --init --recursive
+make make_trollstore_lite
+```
+
+On Linux, if the SDK lacks libarchive headers, isolate the two headers
+so host system headers do not override the iOS SDK:
+
+```sh
+mkdir -p _build/archive-headers
+cp /usr/include/archive.h /usr/include/archive_entry.h _build/archive-headers/
+make make_trollstore_lite LIBARCHIVE_INCLUDE="$PWD/_build/archive-headers"
+```
+
+Packages are written to `TrollStoreLite/packages/`.
