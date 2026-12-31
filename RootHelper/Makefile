@@ -19,7 +19,7 @@ $(HELPER_NAME)_FILES += ../Exploits/fastPathSign/src/coretrust_bug.c ../Exploits
 $(HELPER_NAME)_CODESIGN_FLAGS = --entitlements entitlements.plist
 $(HELPER_NAME)_LDFLAGS = -L../ChOma/external/ios -lcrypto
 else
-$(HELPER_NAME)_CODESIGN_FLAGS = -Sentitlements.plist
+$(HELPER_NAME)_CODESIGN_FLAGS = -Icom.opa334.TrollStoreLite.trollstorehelper -Cadhoc -Sentitlements.plist
 endif
  
 $(HELPER_NAME)_CFLAGS = -fobjc-arc -I../Shared $(shell pkg-config --cflags libcrypto) -I../ChOma/src -I../Exploits/fastPathSign/src -I$(shell brew --prefix)/opt/libarchive/include

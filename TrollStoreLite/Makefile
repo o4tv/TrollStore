@@ -11,6 +11,6 @@ TrollStoreLite_FRAMEWORKS = UIKit CoreGraphics CoreServices CoreTelephony
 TrollStoreLite_PRIVATE_FRAMEWORKS = Preferences MobileIcons MobileContainerManager
 TrollStoreLite_LIBRARIES = archive
 TrollStoreLite_CFLAGS = -fobjc-arc -I../Shared -I$(shell brew --prefix)/opt/libarchive/include -DTROLLSTORE_LITE
-TrollStoreLite_CODESIGN_FLAGS = -Sentitlements.plist
+TrollStoreLite_CODESIGN_FLAGS = -Icom.opa334.TrollStoreLite -Cadhoc -Sentitlements.plist
 
 include $(THEOS_MAKE_PATH)/application.mk
