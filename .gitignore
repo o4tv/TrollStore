@@ -7,3 +7,8 @@ xcuserdata
 Pwnify/pwnify
 InstallerVictim.ipa
 _build
+/TrollStoreLite/Resources/trollstorehelper
+/TrollStoreLite/Resources/ldid
+/TrollStoreLite/Resources/ldid-source-*.tar.gz
+/issues.jsonl
+/local.*.plist
