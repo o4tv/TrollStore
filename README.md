@@ -1,6 +1,12 @@
-# TrollStore
+# TrollStore Lite for o4tv/Dopamine
 
-For this fork, see [TrollStore Lite build notes](#lite-build). The changes here have been tested at build time only.
+> [!IMPORTANT]
+> This fork is intended **exclusively for [o4tv/Dopamine](https://github.com/o4tv/Dopamine)**.
+> Upstream Dopamine and other forks are unsupported. Only the build has been verified for this branch.
+
+See the [TrollStore Lite build notes](#lite-build). The compatibility information below applies to upstream TrollStore.
+
+## Upstream TrollStore
 
 TrollStore is a permasigned jailed app that can permanently install any IPA you open in it.
 
