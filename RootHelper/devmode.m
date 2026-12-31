@@ -29,6 +29,10 @@ typedef enum {
     kAMFIActionStatus = 2,  // Returns a dict: {success: bool, status: bool, armed: bool}
 } AMFIXPCAction;
 
+static BOOL developerModeIsAvailable(void) {
+    return NSProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 16;
+}
+
 xpc_connection_t startConnection(void) {
 	xpc_connection_t connection = xpc_connection_create_mach_service("com.apple.amfi.xpc", NULL, 0);
     if (!connection) {
@@ -101,7 +105,7 @@ BOOL setDeveloperModeState(xpc_connection_t connection, BOOL enable) {
 
 BOOL checkDeveloperMode(void) {
     // Developer mode does not exist before iOS 16
-    if (@available(iOS 16, *)) {
+    if (developerModeIsAvailable()) {
         xpc_connection_t connection = startConnection();
         if (!connection) {
             NSLog(@"[checkDeveloperMode] failed to start connection");
@@ -117,7 +121,7 @@ BOOL checkDeveloperMode(void) {
 
 BOOL armDeveloperMode(BOOL* alreadyEnabled) {
     // Developer mode does not exist before iOS 16
-    if (@available(iOS 16, *)) {
+    if (developerModeIsAvailable()) {
         xpc_connection_t connection = startConnection();
         if (!connection) {
             NSLog(@"[armDeveloperMode] failed to start connection");
